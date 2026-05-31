@@ -1,0 +1,13 @@
+{
+  "name": "aerolux-flight-booking",
+  "version": "1.0.0",
+  "description": "Premium & modern flight ticket booking web application.",
+  "scripts": {
+    "dev": "serve",
+    "start": "serve"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

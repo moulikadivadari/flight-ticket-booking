@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroLux | Premium Flight Booking</title>
+    <!-- Google Fonts: Outfit for Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="plane-takeoff"></i>
+                </div>
+                <span class="logo-text">Aero<span>Lux</span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="active">Book Flights</a>
+                <a href="#">Explore</a>
+                <a href="#">Check-In</a>
+                <a href="#">Support</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-theme-toggle" id="theme-toggle" title="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User profile" class="avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Steps Progress Bar -->
+        <div class="step-progress-container">
+            <div class="step-progress-line">
+                <div class="step-progress-line-fill" id="progress-line-fill"></div>
+            </div>
+            <div class="step-item active" data-step="1" id="step-btn-1">
+                <div class="step-num"><i data-lucide="search"></i></div>
+                <span class="step-label">Search</span>
+            </div>
+            <div class="step-item" data-step="2" id="step-btn-2">
+                <div class="step-num"><i data-lucide="plane"></i></div>
+                <span class="step-label">Select Flight</span>
+            </div>
+            <div class="step-item" data-step="3" id="step-btn-3">
+                <div class="step-num"><i data-lucide="armchair"></i></div>
+                <span class="step-label">Choose Seat</span>
+            </div>
+            <div class="step-item" data-step="4" id="step-btn-4">
+                <div class="step-num"><i data-lucide="user-check"></i></div>
+                <span class="step-label">Passengers</span>
+            </div>
+            <div class="step-item" data-step="5" id="step-btn-5">
+                <div class="step-num"><i data-lucide="ticket"></i></div>
+                <span class="step-label">Boarding Pass</span>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- STEP 1: SEARCH PANEL -->
+            <section class="panel active" id="panel-search">
+                <div class="search-hero">
+                    <h1>Where would you like to escape to?</h1>
+                    <p>Discover premier flight experiences with world-class comforts.</p>
+                </div>
+                
+                <div class="search-card glass">
+                    <!-- Trip Type Selector -->
+                    <div class="trip-type-selector">
+                        <label class="radio-btn">
+                            <input type="radio" name="trip-type" value="one-way" checked>
+                            <span>One Way</span>
+                        </label>
+                        <label class="radio-btn">
+                            <input type="radio" name="trip-type" value="round-trip">
+                            <span>Round Trip</span>
+                        </label>
+                    </div>
+
+                    <!-- Search Inputs Grid -->
+                    <div class="search-grid">
+                        <!-- Origin Input -->
+                        <div class="input-group-container">
+                            <label class="input-label">From</label>
+                            <div class="input-field-wrapper">
+                                <i data-lucide="map-pin" class="input-icon"></i>
+                                <input type="text" id="input-from" placeholder="Origin City or Airport" autocomplete="off" value="New York (JFK)">
+                                <button class="clear-input-btn" id="clear-from"><i data-lucide="x"></i></button>
+                            </div>
+                            <div class="suggestions-dropdown" id="suggestions-from"></div>
+                        </div>
+
+                        <!-- Swap Button -->
+                        <div class="swap-button-container">
+                            <button type="button" class="btn-swap" id="btn-swap-airports" title="Swap Airports">
+                                <i data-lucide="arrow-left-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Destination Input -->
+                        <div class="input-group-container">
+                            <label class="input-label">To</label>
+                            <div class="input-field-wrapper">
+                                <i data-lucide="navigation" class="input-icon"></i>
+                                <input type="text" id="input-to" placeholder="Destination City or Airport" autocomplete="off" value="London (LHR)">
+                                <button class="clear-input-btn" id="clear-to"><i data-lucide="x"></i></button>
+                            </div>
+                            <div class="suggestions-dropdown" id="suggestions-to"></div>
+                        </div>
+
+                        <!-- Departure Date -->
+                        <div class="input-group-container">
+                            <label class="input-label">Departure</label>
+                            <div class="input-field-wrapper">
+                                <i data-lucide="calendar" class="input-icon"></i>
+                                <input type="date" id="input-departure" required>
+                            </div>
+                        </div>
+
+                        <!-- Return Date (Initially Hidden / Disabled based on Trip Type) -->
+                        <div class="input-group-container" id="return-date-container" style="opacity: 0.5; pointer-events: none;">
+                            <label class="input-label">Return</label>
+                            <div class="input-field-wrapper">
+                                <i data-lucide="calendar" class="input-icon"></i>
+                                <input type="date" id="input-return">
+                            </div>
+                        </div>
+
+                        <!-- Passengers & Class Selection -->
+                        <div class="input-group-container">
+                            <label class="input-label">Travelers & Cabin</label>
+                            <div class="input-field-wrapper dropdown-trigger" id="travelers-trigger">
+                                <i data-lucide="users" class="input-icon"></i>
+                                <span class="display-text" id="travelers-display">1 Passenger, Economy</span>
+                                <i data-lucide="chevron-down" class="chevron-icon"></i>
+                            </div>
+                            
+                            <!-- Travelers Dropdown -->
+                            <div class="travelers-dropdown glass" id="travelers-dropdown-content">
+                                <div class="dropdown-section">
+                                    <div class="section-label">
+                                        <span class="title">Adults</span>
+                                        <span class="desc">Age 12+</span>
+                                    </div>
+                                    <div class="counter-control">
+                                        <button class="counter-btn" id="adults-minus"><i data-lucide="minus"></i></button>
+                                        <span class="counter-value" id="adults-val">1</span>
+                                        <button class="counter-btn" id="adults-plus"><i data-lucide="plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="dropdown-section">
+                                    <div class="section-label">
+                                        <span class="title">Children</span>
+                                        <span class="desc">Age 2-11</span>
+                                    </div>
+                                    <div class="counter-control">
+                                        <button class="counter-btn" id="children-minus"><i data-lucide="minus"></i></button>
+                                        <span class="counter-value" id="children-val">0</span>
+                                        <button class="counter-btn" id="children-plus"><i data-lucide="plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="dropdown-section-class">
+                                    <span class="section-title">Cabin Class</span>
+                                    <div class="class-selector-options">
+                                        <button class="class-opt-btn active" data-class="Economy">Economy</button>
+                                        <button class="class-opt-btn" data-class="Premium">Premium</button>
+                                        <button class="class-opt-btn" data-class="Business">Business</button>
+                                        <button class="class-opt-btn" data-class="First">First Class</button>
+                                    </div>
+                                </div>
+                                <button class="btn-primary btn-sm btn-block" id="btn-apply-travelers">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Button -->
+                    <div class="search-actions">
+                        <button class="btn-primary btn-lg" id="btn-search-flights">
+                            <span>Search Flights</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Popular Destinations Showcase -->
+                <div class="destinations-showcase">
+                    <h2>Trending Destinations</h2>
+                    <div class="destination-grid">
+                        <div class="destination-card" data-to="Dubai (DXB)">
+                            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=400&q=80" alt="Dubai">
+                            <div class="dest-info">
+                                <h3>Dubai</h3>
+                                <span>Flights starting at $499</span>
+                            </div>
+                        </div>
+                        <div class="destination-card" data-to="Tokyo (HND)">
+                            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=400&q=80" alt="Tokyo">
+                            <div class="dest-info">
+                                <h3>Tokyo</h3>
+                                <span>Flights starting at $680</span>
+                            </div>
+                        </div>
+                        <div class="destination-card" data-to="Paris (CDG)">
+                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=400&q=80" alt="Paris">
+                            <div class="dest-info">
+                                <h3>Paris</h3>
+                                <span>Flights starting at $350</span>
+                            </div>
+                        </div>
+                        <div class="destination-card" data-to="Singapore (SIN)">
+                            <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=400&q=80" alt="Singapore">
+                            <div class="dest-info">
+                                <h3>Singapore</h3>
+                                <span>Flights starting at $590</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 1.5: RADAR / SEARCHING LOADER PANEL -->
+            <section class="panel" id="panel-searching">
+                <div class="radar-container">
+                    <div class="radar">
+                        <div class="radar-sweep"></div>
+                        <div class="radar-dot dot-1"></div>
+                        <div class="radar-dot dot-2"></div>
+                        <div class="radar-dot dot-3"></div>
+                        <div class="radar-center-plane">
+                            <i data-lucide="plane"></i>
+                        </div>
+                    </div>
+                    <h2 class="searching-title">Searching Available Routes</h2>
+                    <p class="searching-subtitle">Comparing pricing and baggage deals from 12+ luxury airlines...</p>
+                    <div class="searching-airlines-ticker">
+                        <div class="airlines-scroll">
+                            <span>AeroLux</span> • <span>Oceanic Air</span> • <span>Skyline Airways</span> • <span>JetStream Elite</span> • <span>Star Alliance</span> • <span>Horizon Airways</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2: FLIGHT RESULTS PANEL -->
+            <section class="panel" id="panel-flights">
+                <!-- Search details bar -->
+                <div class="flight-search-summary glass">
+                    <div class="summary-details">
+                        <div class="route">
+                            <span id="summary-from-code">JFK</span>
+                            <i data-lucide="arrow-right" class="arrow"></i>
+                            <span id="summary-to-code">LHR</span>
+                        </div>
+                        <div class="meta-info">
+                            <span id="summary-date">May 30, 2026</span>
+                            <span class="dot">•</span>
+                            <span id="summary-travelers">1 Traveler</span>
+                            <span class="dot">•</span>
+                            <span id="summary-class" class="badge">Economy</span>
+                        </div>
+                    </div>
+                    <button class="btn-secondary btn-sm" id="btn-modify-search">
+                        <i data-lucide="edit-3"></i>
+                        <span>Modify</span>
+                    </button>
+                </div>
+
+                <!-- Results Layout Grid -->
+                <div class="results-layout">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar glass">
+                        <div class="sidebar-header">
+                            <h3>Filters</h3>
+                            <button class="btn-text" id="btn-reset-filters">Reset All</button>
+                        </div>
+
+                        <!-- Price Filter -->
+                        <div class="filter-section">
+                            <span class="filter-title">Price Range</span>
+                            <div class="price-slider-container">
+                                <input type="range" id="price-range" min="200" max="2500" value="2500" class="slider">
+                                <div class="price-range-labels">
+                                    <span>$200</span>
+                                    <span class="current-price-filter" id="price-filter-val">Up to $2500</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stops Filter -->
+                        <div class="filter-section">
+                            <span class="filter-title">Stops</span>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="stops" value="0" checked>
+                                    <span class="custom-checkbox"></span>
+                                    <span>Non-stop</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="stops" value="1" checked>
+                                    <span class="custom-checkbox"></span>
+                                    <span>1 Stop</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Airlines Filter -->
+                        <div class="filter-section">
+                            <span class="filter-title">Airlines</span>
+                            <div class="checkbox-group" id="airlines-checkbox-container">
+                                <!-- Dynamically generated -->
+                            </div>
+                        </div>
+
+                        <!-- Sort Options -->
+                        <div class="filter-section">
+                            <span class="filter-title">Sort By</span>
+                            <select id="sort-flights-select" class="sort-select">
+                                <option value="cheapest">Price (Lowest)</option>
+                                <option value="fastest">Duration (Shortest)</option>
+                                <option value="departure">Departure Time</option>
+                            </select>
+                        </div>
+                    </aside>
+
+                    <!-- Flight List -->
+                    <div class="flight-list-container">
+                        <div class="results-count" id="results-count-text">Showing 5 available flights</div>
+                        
+                        <!-- Flights List Wrapper -->
+                        <div class="flights-list" id="flights-list-wrapper">
+                            <!-- Dynamic Flight Cards Go Here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: SEAT SELECTOR PANEL -->
+            <section class="panel" id="panel-seat">
+                <div class="seat-layout-grid">
+                    <!-- Seat Map View Card -->
+                    <div class="seat-card glass">
+                        <div class="seat-card-header">
+                            <div class="headline">
+                                <h2>Select Your Seat</h2>
+                                <p>Standard economy seats are included; premium configurations are available.</p>
+                            </div>
+                            <div class="legend">
+                                <div class="legend-item">
+                                    <div class="seat-preview seat-available"></div>
+                                    <span>Available</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="seat-preview seat-selected"></div>
+                                    <span>Selected</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="seat-preview seat-occupied"></div>
+                                    <span>Occupied</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aircraft Container -->
+                        <div class="aircraft-container">
+                            <div class="aircraft-nose">
+                                <div class="cockpit-window"></div>
+                                <span class="cabin-label">FIRST CLASS & BUSINESS</span>
+                            </div>
+                            
+                            <div class="aircraft-cabin">
+                                <!-- Seat Letter Headers -->
+                                <div class="seat-letters-header">
+                                    <span>A</span>
+                                    <span>B</span>
+                                    <span>C</span>
+                                    <span class="aisle-space"></span>
+                                    <span>D</span>
+                                    <span>E</span>
+                                    <span>F</span>
+                                </div>
+
+                                <!-- Dynamic Seat Map Rows -->
+                                <div class="seat-rows-container" id="seat-rows-container">
+                                    <!-- Dynamic rows loaded by JS -->
+                                </div>
+                            </div>
+                            <div class="aircraft-tail"></div>
+                        </div>
+                    </div>
+
+                    <!-- Seat Details Selection Summary Sidebar -->
+                    <div class="seat-summary-sidebar glass">
+                        <h3>Selected Seats</h3>
+                        <div class="flight-brief-card">
+                            <div class="brief-airline" id="seat-sidebar-airline">AeroLux</div>
+                            <div class="brief-route">
+                                <span id="seat-sidebar-from">JFK</span>
+                                <i data-lucide="plane-takeoff"></i>
+                                <span id="seat-sidebar-to">LHR</span>
+                            </div>
+                            <div class="brief-class-badge" id="seat-sidebar-class">Economy Class</div>
+                        </div>
+
+                        <div class="selected-seats-list" id="selected-seats-list-container">
+                            <!-- Selected seats summary list -->
+                            <div class="no-seat-placeholder">
+                                <i data-lucide="armchair"></i>
+                                <p>Please choose a seat from the airplane map to continue.</p>
+                            </div>
+                        </div>
+
+                        <div class="pricing-breakdown">
+                            <div class="price-row">
+                                <span>Base Ticket Fare</span>
+                                <span id="seat-sidebar-base-fare">$0.00</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Seat Selection Upgrade</span>
+                                <span id="seat-sidebar-upgrade-fee">$0.00</span>
+                            </div>
+                            <div class="price-row divider"></div>
+                            <div class="price-row total">
+                                <span>Total Price</span>
+                                <span id="seat-sidebar-total">$0.00</span>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary btn-block btn-lg" id="btn-confirm-seats" disabled>
+                            <span>Confirm Seat & Passengers</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 4: PASSENGER DETAILS PANEL -->
+            <section class="panel" id="panel-passenger">
+                <div class="passenger-layout-grid">
+                    <!-- Form Container -->
+                    <div class="passenger-form-card glass">
+                        <h2>Passenger Details</h2>
+                        <p class="subtitle">Please ensure names match your government-issued ID/Passport.</p>
+                        
+                        <form id="passenger-info-form">
+                            <!-- Dynamic Passengers Input Fields Section -->
+                            <div id="passengers-inputs-container">
+                                <!-- Passenger 1 Form fields populated by JS -->
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- Contact Details Section -->
+                            <div class="form-section">
+                                <h3>Contact Details</h3>
+                                <div class="form-grid">
+                                    <div class="form-group floating-label-group">
+                                        <input type="email" id="contact-email" placeholder=" " required>
+                                        <label for="contact-email">Email Address</label>
+                                        <i data-lucide="mail" class="form-input-icon"></i>
+                                    </div>
+                                    <div class="form-group floating-label-group">
+                                        <input type="tel" id="contact-mobile" placeholder=" " required pattern="[0-9+ ]{8,15}">
+                                        <label for="contact-mobile">Mobile Number</label>
+                                        <i data-lucide="phone" class="form-input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- Mock Payment Details Section -->
+                            <div class="form-section">
+                                <h3>Mock Payment</h3>
+                                <p class="section-desc">Enter any mock detail to complete your booking. No actual funds will be charged.</p>
+                                
+                                <div class="payment-card-visual-wrapper">
+                                    <!-- Interactive credit card visual representation -->
+                                    <div class="credit-card-preview" id="credit-card-preview">
+                                        <div class="credit-card-inner" id="credit-card-inner">
+                                            <!-- Front face -->
+                                            <div class="card-face front">
+                                                <div class="card-chip"></div>
+                                                <div class="card-logo">
+                                                    <i data-lucide="credit-card"></i>
+                                                </div>
+                                                <div class="card-number-display" id="cc-number-display">•••• •••• •••• ••••</div>
+                                                <div class="card-holder-info">
+                                                    <span class="label">CARDHOLDER</span>
+                                                    <div class="value" id="cc-name-display">PASSENGER NAME</div>
+                                                </div>
+                                                <div class="card-expiry-info">
+                                                    <span class="label">EXPIRES</span>
+                                                    <div class="value" id="cc-expiry-display">MM/YY</div>
+                                                </div>
+                                            </div>
+                                            <!-- Back face -->
+                                            <div class="card-face back">
+                                                <div class="magnetic-strip"></div>
+                                                <div class="signature-panel">
+                                                    <div class="signature-line">AeroLux Club</div>
+                                                    <div class="cvv-display" id="cc-cvv-display">•••</div>
+                                                </div>
+                                                <div class="card-back-text">
+                                                    This card is simulated for booking demonstration. Authorized signature required.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group floating-label-group col-span-2">
+                                        <input type="text" id="card-holder" placeholder=" " required autocomplete="off">
+                                        <label for="card-holder">Cardholder Name</label>
+                                        <i data-lucide="user" class="form-input-icon"></i>
+                                    </div>
+                                    <div class="form-group floating-label-group col-span-2">
+                                        <input type="text" id="card-number" placeholder=" " required autocomplete="off" maxlength="19">
+                                        <label for="card-number">Card Number</label>
+                                        <i data-lucide="credit-card" class="form-input-icon"></i>
+                                    </div>
+                                    <div class="form-group floating-label-group">
+                                        <input type="text" id="card-expiry" placeholder=" " required autocomplete="off" maxlength="5">
+                                        <label for="card-expiry">Expiry Date (MM/YY)</label>
+                                        <i data-lucide="calendar" class="form-input-icon"></i>
+                                    </div>
+                                    <div class="form-group floating-label-group">
+                                        <input type="password" id="card-cvv" placeholder=" " required autocomplete="off" maxlength="4">
+                                        <label for="card-cvv">CVV</label>
+                                        <i data-lucide="lock" class="form-input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary btn-block btn-lg" id="btn-submit-booking">
+                                <i data-lucide="shield-check"></i>
+                                <span>Complete Booking & Generate Ticket</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Checkout Summary Sidebar -->
+                    <div class="checkout-summary-sidebar glass">
+                        <h3>Booking Summary</h3>
+                        
+                        <div class="checkout-route-card">
+                            <div class="row">
+                                <span class="airline-text" id="checkout-airline">AeroLux</span>
+                                <span class="flight-number-text" id="checkout-flight-num">AL-203</span>
+                            </div>
+                            <div class="checkout-flight-path">
+                                <div class="airport-node">
+                                    <span class="code" id="checkout-from-code">JFK</span>
+                                    <span class="time" id="checkout-from-time">08:00 AM</span>
+                                </div>
+                                <div class="path-line">
+                                    <i data-lucide="plane"></i>
+                                </div>
+                                <div class="airport-node">
+                                    <span class="code" id="checkout-to-code">LHR</span>
+                                    <span class="time" id="checkout-to-time">08:20 PM</span>
+                                </div>
+                            </div>
+                            <div class="checkout-class-info">
+                                <span id="checkout-cabin-class">Economy Class</span>
+                            </div>
+                        </div>
+
+                        <div class="checkout-price-list">
+                            <div class="price-row">
+                                <span>Base Ticket (x<span id="checkout-count-val">1</span>)</span>
+                                <span id="checkout-base-total">$0.00</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Seat Selection Upgrade</span>
+                                <span id="checkout-seat-total">$0.00</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Taxes & Fees</span>
+                                <span id="checkout-taxes">$45.00</span>
+                            </div>
+                            <div class="price-row divider"></div>
+                            <div class="price-row total">
+                                <span>Final Amount</span>
+                                <span id="checkout-final-total">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 5: TICKET / BOARDING PASS PANEL -->
+            <section class="panel" id="panel-ticket">
+                <div class="ticket-success-message">
+                    <div class="success-icon-check">
+                        <i data-lucide="check"></i>
+                    </div>
+                    <h2>Booking Successfully Confirmed!</h2>
+                    <p>Your premium e-tickets are generated. A confirmation email has been sent to <strong id="ticket-email-text">user@example.com</strong>.</p>
+                </div>
+
+                <div class="ticket-download-container">
+                    <!-- Carousel of Boarding Passes (if multiple passengers) -->
+                    <div class="tickets-carousel-wrapper">
+                        <div class="tickets-container" id="ticket-boarding-passes-container">
+                            <!-- Boarding passes dynamically rendered here -->
+                        </div>
+                    </div>
+
+                    <div class="ticket-actions">
+                        <button class="btn-primary btn-lg" id="btn-print-tickets">
+                            <i data-lucide="download"></i>
+                            <span>Download Boarding Passes</span>
+                        </button>
+                        <button class="btn-secondary btn-lg" id="btn-restart-booking">
+                            <i data-lucide="rotate-ccw"></i>
+                            <span>Book Another Flight</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer-bar">
+            <p>&copy; 2026 AeroLux Aviation. All Rights Reserved. Crafted for premium journeys.</p>
+        </footer>
+    </div>
+
+    <!-- Main JavaScript App Code -->
+    <script src="app.js"></script>
+</body>
+</html>
